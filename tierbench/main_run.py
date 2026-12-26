@@ -87,7 +87,7 @@ def sample(client, model, group, i, budget, pace) -> dict:
         except CapReached:
             raise
         except Exception as err:  # noqa: BLE001
-            row["error"] = getattr(err, "response", {}).get("Error", {}).get("Code", type(err).__name__)
+            row["error"] = (getattr(err, "response", None) or {}).get("Error", {}).get("Code", type(err).__name__)
             if row["error"] not in RETRYABLE:
                 return row
             time.sleep((20 if row["error"] in NETWORK else min(30, 2 ** attempt)) * random.uniform(.5, 1))

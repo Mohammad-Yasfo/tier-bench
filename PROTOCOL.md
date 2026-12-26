@@ -142,3 +142,13 @@ showed the first ones would probably be missed; a named test on tool calls; fixe
 rules for the controls; the mixed model was dropped. The review recomputed all 30
 answers separately and found no mismatch. The pilot lost one pair of 200 to an
 unrecorded crash; any crash is now reported.
+
+## Deviations after the lock
+
+1. 26 December 2026, after window 0. Two of its 150 blocks crashed and were not
+   recorded: `deepseek.v3.2|h-14` (sides C, S, S2, F) and `zai.glm-5|h-21` (F, S).
+   Some client errors (read timeout, closed connection) carry an empty response
+   field that the code did not handle. Which error it was, and on which side, is
+   unknown. The code now records these errors and retries them as planned. The two
+   blocks were run again the same day. No success rate or tier comparison had been
+   looked at. The code fingerprint in the data differs from here on.

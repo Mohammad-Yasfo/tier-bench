@@ -112,7 +112,7 @@ def episode(client, model, tier, temperature, task, budget, pace, retries=5, sle
                     inferenceConfig={"temperature": temperature, "maxTokens": MAX_TOKENS}, serviceTier={"type": tier})
                 break
             except Exception as err:  # noqa: BLE001 - classified just below
-                code = getattr(err, "response", {}).get("Error", {}).get("Code", type(err).__name__)
+                code = (getattr(err, "response", None) or {}).get("Error", {}).get("Code", type(err).__name__)
                 row["calls"].append({"failed": code, "ms": round((time.monotonic() - sent) * 1000)})
                 if code not in RETRYABLE or attempt == retries:
                     row.update(error=code, end="service_error", success=None, ms=round((time.monotonic() - t0) * 1000))

@@ -58,6 +58,13 @@ class T(unittest.TestCase):
         r, _ = go(Fake(Err("ValidationException")))
         self.assertEqual(len(r["calls"]), 1)
 
+    def test_timeouts_and_closed_connections_are_recorded(self):
+        from botocore.exceptions import ConnectionClosedError, ReadTimeoutError
+        for err in (ReadTimeoutError(endpoint_url="u"), ConnectionClosedError(endpoint_url="u")):
+            self.assertIsNone(err.response)  # what the first version tripped on
+            r, _ = go(Fake(err, msg(use("submit_answer", {"answer": "10"})), msg({"text": "ok"}, stop="end_turn")))
+            self.assertTrue(r["success"]); self.assertEqual(r["calls"][0]["failed"], type(err).__name__)
+
     def test_step_limit_and_bad_arguments(self):
         r, _ = go(Fake(msg(use("search_products", "not an object"))))
         self.assertEqual(r["end"], "step_limit"); self.assertEqual(len(r["tools"]), MAX_STEPS); self.assertFalse(r["success"])
