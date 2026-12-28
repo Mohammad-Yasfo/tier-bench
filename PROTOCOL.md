@@ -152,3 +152,12 @@ unrecorded crash; any crash is now reported.
    unknown. The code now records these errors and retries them as planned. The two
    blocks were run again the same day. No success rate or tier comparison had been
    looked at. The code fingerprint in the data differs from here on.
+
+## Notes that are not deviations
+
+- 28 December 2026, window 3. One run (`zai.glm-5|h-26`) ended in a
+  ValidationException. The model had called a tool that does not exist, with a
+  stray `</arg_value>` in the name, and the service refused the next request
+  because that name is not a valid tool name. The error is in the data as a
+  service error although the model caused it. It was not run again, and the rules
+  under "Failures" apply unchanged. Its tier was not looked at.
