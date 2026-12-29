@@ -161,3 +161,18 @@ unrecorded crash; any crash is now reported.
   because that name is not a valid tool name. The error is in the data as a
   service error although the model caused it. It was not run again, and the rules
   under "Failures" apply unchanged. Its tier was not looked at.
+- 29 December 2026, before the last two windows. `power.py` was added because the
+  simulation behind the power figures had not been saved. On the final pilot
+  scores it gives 0.85 to 0.88 if the tiers are identical, 0.56 to 0.61 at a
+  2-point loss and 0.05 to 0.06 at a 5-point loss. On the scores as first
+  recorded, before four runs were rescored, it gives 0.80 to 0.86, 0.53 to 0.58
+  and 0.05 to 0.06, close to the figures above. The pilot ran 15 of the tasks at
+  temperature 1.0 and the other 15 at temperature 0; fitted to the temperature
+  1.0 runs alone, and assuming the other tasks behave alike, it gives 0.85 to
+  0.91, 0.56 to 0.63 and 0.04 to 0.05. The plan does not change.
+- 29 December 2026. "Prior tier comparisons we found measure latency and cost
+  only" is not right. A vendor blog post of 5 November 2026 (Opper, "Batch API vs
+  Flex vs Standard") compared the category given to 100 support tickets on
+  several tiers. InferOps ("LLM Cost-Optimisation Benchmark v1", May 2026) scored
+  batch against synchronous calls. Neither sets a margin or tests
+  agents. The paper cites both.
